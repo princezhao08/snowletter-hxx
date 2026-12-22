@@ -7,7 +7,7 @@ nav{position:absolute;right:max(3.3vw,env(safe-area-inset-right));top:max(3.8vh,
 .greeting{position:absolute;pointer-events:none;right:4.3%;bottom:4.6%;text-align:right;color:#fffaee;text-shadow:0 0 15px #95abd0,0 1px 5px #152038}.greeting h1{font:clamp(44px,5.8vw,115px)/.94 "Edwardian Script ITC","Kunstler Script","Snell Roundhand","Apple Chancery","URW Chancery L",cursive;margin:0;font-weight:400}.greeting p{font:10px/1.4 Georgia,serif;letter-spacing:.48em;margin:10px 0 0;color:#c3cfe1}
 @media(max-aspect-ratio:4/5){.greeting{right:0;width:100%;text-align:center;bottom:5.2%}.greeting h1{font-size:clamp(51px,13vw,85px)}.greeting p{margin-top:7px}nav{top:18px;right:16px}}
 </style>
-<main><canvas id="scene" role="img" aria-label="hxx in golden script on a silver fir in blue twilight. Gold and blue baubles, spiralling ribbons of light, a gold star, and wrapped gifts in the snow."></canvas>
+<main><canvas id="scene" role="img" aria-label="何晓曦天天开心 💗 on a silver fir in blue twilight. Gold and blue baubles, spiralling ribbons of light, a gold star, and wrapped gifts in the snow."></canvas>
 <nav aria-label="Animation and download"><button id="replay">↻ Replay</button><button id="snow" aria-pressed="false" aria-label="Heavier snowfall">Snow +</button><a id="source" href="./index.html" download="snowletter.html" lang="zh-CN">下载源码</a></nav>
 <div class="greeting"><h1>Merry Christmas</h1><p>圣诞快乐 · 2026</p></div></main>
 <script>
@@ -215,14 +215,19 @@ function draw(ms){
   const a=sm((t-7.2)/1.85);
   ctx.globalAlpha=a;
   wash(ctx,0,0,95,[[0,'#031127fa'],[.57,'#06162bd9'],[1,'#05142900']],1,.48);
-  ctx.scale(1.18,1.18);
-  ctx.beginPath();ctx.rect(-67,-45,134*a,90);ctx.clip();
-  const ink=new Path2D('M-61 6 Q-23 -29 -35 -29 C-44 -29 -48 8 -54 16 C-43 -6 -28 -11 -34 3 S-36 22 -21 8 M-21 0 C-8 -17 -12 29 5 11 M-23 15 C-14 18 -7 -8 2 -4 M9 0 C22 -17 18 32 39 10 Q49 1 59 7 M7 15 C16 18 23 -8 32 -4');
-  ctx.lineCap='round';ctx.lineJoin='round';ctx.shadowColor='#ffad43';
-  for(const [width,color,blur] of [[5,'#aa631e',14],[3.4,'#ffcf77',7],[1.8,'#fffcec',2]]){
-   ctx.shadowBlur=blur*S;ctx.lineWidth=width;ctx.strokeStyle=color;ctx.stroke(ink)
+  ctx.beginPath();ctx.rect(-103,-45,206*a,90);ctx.clip();
+  ctx.font='600 22px "Kaiti SC","KaiTi","PingFang SC","Microsoft YaHei",sans-serif';
+  ctx.textAlign='center';ctx.textBaseline='middle';
+  ctx.shadowColor='#050d20';ctx.shadowBlur=5*S;ctx.lineWidth=3;
+  ctx.strokeStyle='#081426';ctx.strokeText('何晓曦天天开心',-13,1,154);
+  ctx.shadowColor='#ffae41';ctx.shadowBlur=6*S;ctx.fillStyle='#ffedb3';
+  ctx.fillText('何晓曦天天开心',-13,1,154);
+  ctx.translate(79,0);ctx.shadowColor='#ff569e';
+  const heart=new Path2D('M0 11 C-22 -4 -8 -17 0 -7 C8 -17 22 -4 0 11Z');
+  for(const col of ['#ff4593','#ff9ac6','#ffdaea']){
+   ctx.fillStyle=col;ctx.fill(heart);ctx.shadowBlur=0;ctx.scale(.69,.69);
   }
-  flare(ctx,49,-9,4+Math.sin(t*2),'#fff4c5');ctx.restore();
+  ctx.restore();
  }
 
  ctx.globalAlpha=sm((t-9.2)/.87);star(ctx,0,88,clock);ctx.globalAlpha=1;
